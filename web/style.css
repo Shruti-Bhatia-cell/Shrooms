@@ -1,4 +1,15 @@
 *{box-sizing:border-box}
+.demo-bar{background:var(--green);color:var(--paper);font-size:13px}
+.demo-bar .wrap{display:flex;gap:20px;align-items:center;min-height:34px;justify-content:flex-end}
+.demo-bar span{margin-right:auto}
+.demo-bar a{font-weight:600}
+.demo-bar a:hover{color:#ffdb95}
+.demo-note{margin:0 0 24px;font-size:15px}
+@media(max-width:640px){
+ .demo-bar .wrap{gap:12px;font-size:12px}
+ .demo-bar a[href="#home"]{display:none}
+}
+@media(max-width:365px){.demo-bar a[target]{display:none}}
 :root{--paper:#fcfaf3;--green:#213e2b;--leaf:#69733b;--gold:#db9d36;--muted:#586151;--line:#dadccf;--soft:#f1f0e4;--gap:clamp(18px,1.7vw,30px);--serif:Georgia,'Times New Roman',serif}
 html{color:var(--green);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
 body,h1,h2,h3,h4,p{margin:0}
@@ -46,7 +57,7 @@ nav a[aria-current]:after{content:'';height:2px;position:absolute;bottom:4px;bac
 .bag b,.logged:after{position:absolute;top:-1px;right:-4px;color:white;background:var(--green);border-radius:50%;font:600 11px/19px Arial;width:19px;text-align:center}
 .logged:after{content:'';width:9px;height:9px;background:var(--leaf);top:4px;right:2px}
 .mobile{display:none}
-.hero{background:linear-gradient(90deg,#f6f0dd 5.2%,#f6f0dded 13%,#f8f2e1dd 24%,#f8f1e1ad 35%,#f8f1e100 56%),url('/images/basket.jpg') right 53%/95% auto no-repeat,#eee6d3}
+.hero{background:linear-gradient(90deg,#f6f0dd 5.2%,#f6f0dded 13%,#f8f2e1dd 24%,#f8f1e1ad 35%,#f8f1e100 56%),url('images/basket.jpg') right 53%/95% auto no-repeat,#eee6d3}
 .hero .wrap{position:relative;display:flex;align-items:center;min-height:clamp(505px,40vw,690px)}
 .hero-text{padding:50px 0 55px;width:46%}
 .eyebrow{gap:12px;font-size:clamp(11px,.9vw,15px);font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#536131}
@@ -216,7 +227,7 @@ textarea{resize:vertical}
  .tools{gap:4px}
  nav{gap:25px}
  .hero h1{font-size:clamp(58px,8.3vw,75px)}
- .hero{background-image:linear-gradient(90deg,#f6f0ddf5 0%,#f8f2e1df 27%,#f8f1e1ae 45%,transparent 69%),url('/images/basket.jpg');background-position:41% center}
+ .hero{background-image:linear-gradient(90deg,#f6f0ddf5 0%,#f8f2e1df 27%,#f8f1e1ae 45%,transparent 69%),url('images/basket.jpg');background-position:41% center}
  .hero p{max-width:20em;font-size:16px}
  .hero .wrap{min-height:465px}
  .hero-text{width:53%}
@@ -244,7 +255,7 @@ textarea{resize:vertical}
  .divider,nav{display:none}
  .ibtn{width:36px;height:36px}
  .bag b{width:17px;line-height:17px;right:-3px;top:0}
- .hero{background:linear-gradient(0deg,transparent 31%,#f8efdbdc 46%,#f7efda 54%,#f8f1dd 100%),url('/images/basket.jpg') 79% bottom/auto 54% no-repeat,#f8f1dd}
+ .hero{background:linear-gradient(0deg,transparent 31%,#f8efdbdc 46%,#f7efda 54%,#f8f1dd 100%),url('images/basket.jpg') 79% bottom/auto 54% no-repeat,#f8f1dd}
  .hero .wrap{min-height:0;display:block;padding-bottom:clamp(258px,60vw,345px)}
  .hero-text{width:100%;text-align:center;padding:36px 0 0}
  .hero .eyebrow,.hero-links{justify-content:center}

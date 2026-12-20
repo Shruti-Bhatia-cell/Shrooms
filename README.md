@@ -1,10 +1,18 @@
 # Shrooms · Pahadi Mushrooms
 
+**[Open the live demo](https://shruti-bhatia-cell.github.io/Shrooms/)** · [Shop](https://shruti-bhatia-cell.github.io/Shrooms/#shop) · [Customer orders](https://shruti-bhatia-cell.github.io/Shrooms/#orders) · [Admin dashboard](https://shruti-bhatia-cell.github.io/Shrooms/#admin) · [About Us](https://shruti-bhatia-cell.github.io/Shrooms/#about)
+
 **Little fungi. Big flavour.** A Himachal mushroom shop with 23 products, weight-based pricing, customer accounts, and a farm dashboard for managing products, team profiles and unpaid orders.
 
-![A basket of fresh mushrooms from the storefront](web/images/basket.jpg)
+[![A basket of fresh mushrooms from the storefront](web/images/basket.jpg)](https://shruti-bhatia-cell.github.io/Shrooms/)
 
-## Try both accounts
+## Explore the GitHub Pages demo
+
+No installation or login is required. Pick a mushroom and weight, choose **Buy now**, and select **Simulate order**. Open **Admin demo → Order plans** to change the sample order’s stage, then check **Customer orders**. You can also edit the catalogue and team profiles.
+
+The public site is an interactive portfolio. It uses a fictional address and sample accounts. It accepts no real orders, payments or passwords. Edits, photos and simulated orders stay in the current tab until you refresh. Use sample data only.
+
+## Test customer and admin sign-in locally
 
 Install Python 3.11 or newer. Download and extract the [source ZIP](https://github.com/Shruti-Bhatia-cell/Shrooms/archive/refs/heads/main.zip) or clone the repository. In the project directory, run
 
@@ -12,7 +20,7 @@ Install Python 3.11 or newer. Download and extract the [source ZIP](https://gith
 python demo.py
 ```
 
-These links open on your own computer while the demo server is running. There is no hosted checkout.
+These links and credentials are for the local Python demo only. They work while the demo server is running.
 
 | Demo account | Sign-in link | Email | Demo password |
 | --- | --- | --- | --- |
@@ -34,13 +42,13 @@ On any supported platform, run `python server.py` from the project directory. Th
 | Customer | [Customer login and orders](http://127.0.0.1:8766/#orders) | Choose **Create account** and set your own email and password. |
 | Admin | [Admin login](http://127.0.0.1:8766/#admin) | `admin@pahadi.local` and a unique first-run password in `private/admin-login.txt`. |
 
-## Customers
+## Local customer accounts
 
 Use the person icon and **Create account**. Browsing, saving favourites, and adding products to the cart work before signing in. Use **Buy now** to order a single pack, or **Add to cart** to combine products and adjust quantities. Choose **Proceed to billing** and sign in to finish the order.
 
 **Place order** creates an unpaid order request. The payment page confirms that payment is a work in progress. No card information is collected. Customers can see their own order stages and planned dispatch dates under **My orders**.
 
-## Farm admin
+## Local farm admin
 
 Open [Admin login](http://127.0.0.1:8766/#admin) or select **Admin login** in the footer. Your local first-run credentials are in `private/admin-login.txt`. Keep this file private and use **Change password** on the dashboard. Changing the password removes the initial credentials file. Save your new password securely. Log out before testing a customer account.
 
@@ -56,6 +64,8 @@ The site serves JPEGs from `web/images`. The initial products come from `catalog
 
 The `private` directory contains the SQLite database, initial admin credentials and uploaded photos. Keep it out of version control and public downloads. Stop the server before making a backup.
 
-Use sample customer details during testing. This is a local preview. Before public deployment, replace the example email, confirm the Solan location, story, names, prices, pack sizes and free delivery assumption, and arrange production hosting, HTTPS, backups, privacy and delivery policies. No payment provider, email delivery or courier is connected.
+GitHub Pages publishes the static portfolio from the root of `main`. The root `index.html` loads the shared storefront with `web/preview.js` and sample data. After editing the seed catalogue or team, run `python build_preview.py` and commit the regenerated `web/preview-data.js`. The generator never reads the private database.
+
+Use sample customer details during testing. For real commerce, use separate backend hosting and review the [GitHub Pages usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Before launch, replace the example email, confirm the location, story, names, prices, pack sizes and delivery terms, and arrange HTTPS, backups and privacy policies. No payment provider, email delivery or courier is connected.
 
 Run `python -m unittest -v test_shop` for the API integration checks. They use a temporary database.

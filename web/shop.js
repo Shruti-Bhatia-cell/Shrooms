@@ -1,3 +1,5 @@
+const preview = document.documentElement.hasAttribute('data-preview')
+const assets = preview ? 'web/' : '/'
 const $ = (s, root = document) => root.querySelector(s)
 const main = $('#main'), dialog = $('#dialog')
 const esc = s => String(s ?? '').replace(/[<>&"']/g, c => ({'<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;', "'":'&#39;'}[c]))
@@ -17,7 +19,7 @@ const drawings = {
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${drawings[name]}</svg>`
 const mountain = `<svg class="mountain" viewBox="0 0 56 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 25 13-16 5 5L30 2l10 14 4-5 10 14M12 25l9-12m20 3 6 9M23 11l4 1 3-4 3 5 3-2M11 14l4 1 2-3m1 13 5-6 2 2 4-5 7 9"/></svg>`
 const sprig = `<svg class="sprig" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 42Q15 23 33 12M9 35Q2 24 12 13Q15 28 9 35ZM17 25Q14 10 25 5Q25 15 17 25ZM28 16Q31 5 43 4Q40 15 28 16ZM22 22Q29 16 42 21Q31 29 22 22ZM12 33Q20 26 32 33Q22 39 12 33Z" /></svg>`
-const brand = `<a href="#home" class="brand"><img src="/mark.svg" alt=""><span>Pahadi<small>Mushrooms</small></span></a>`
+const brand = `<a href="#home" class="brand"><img src="${assets}mark.svg" alt=""><span>Pahadi<small>Mushrooms</small></span></a>`
 const btn = (action,label,content,cls='ibtn',data='') => `<button type="button" class="${cls}" data-action="${action}" aria-label="${esc(label)}" ${data}>${content}</button>`
 const closeBtn = btn('close','Close',icon('close'),'ibtn close')
 const errorBox = '<p class="error" role="alert"></p>'
@@ -28,10 +30,12 @@ const available = p => p && (p.stock==='available' || p.stock==='scheduled' && p
 const stockLabel = p => available(p) ? 'Available' : p?.stock==='scheduled' ? 'Available '+dateText(p.availableOn) : 'Out of stock'
 const storeKey = () => 'pahadi-v1-' + (user?.id || 'guest')
 function persist(){
+  if(preview)return
   try { localStorage.setItem(storeKey(), JSON.stringify({cart,likes})) }
   catch { toast('Your browser could not save this cart for later.') }
 }
 async function api(path,data){
+  if(preview)return previewShop.api(path,data)
   let res
   try {
     res=await fetch('/api/'+path, data ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)} : {})
@@ -43,6 +47,7 @@ async function api(path,data){
 async function loadShop(){
   const shop=await api('shop')
   ;({products,team=[],categories,stages,user,today}=shop)
+  if(preview)return
   let saved
   try { saved=JSON.parse(localStorage.getItem(storeKey())) } catch {}
   cart=saved?.cart || []
@@ -63,8 +68,8 @@ function shell(){
   $('#footer').innerHTML=`<div class="wrap"><div class="foot-grid">
   <div>${brand}<p>Grown and made with care in the hills of Himachal Pradesh, India.</p></div>
   <div><h4>Explore</h4><a href="#shop">Shop Now</a><a href="#about">About Us</a><button data-action="saved">Saved items</button></div>
-  <div><h4>Your account</h4><button data-action="account">${user?'My account':'Customer login'}</button><button data-action="orders">My orders</button><button data-action="admin">Admin login</button></div>
-  <div><h4>Contact us</h4><a href="mailto:hello@pahadimushrooms.example">hello@pahadimushrooms.example</a><span>Solan, Himachal Pradesh</span><button data-action="feedback">Send feedback ${icon('arrow')}</button></div>
+  <div><h4>Your account</h4><button data-action="account">${user?'My account':'Customer login'}</button><button data-action="orders">My orders</button><button data-action="admin">${preview?'Admin demo':'Admin login'}</button></div>
+  <div><h4>${preview?'Project demo':'Contact us'}</h4>${preview?'<a href="https://github.com/Shruti-Bhatia-cell/Shrooms">Source on GitHub ↗</a>':'<a href="mailto:hello@pahadimushrooms.example">hello@pahadimushrooms.example</a>'}<span>Solan, Himachal Pradesh</span><button data-action="feedback">${preview?'Try sample feedback':'Send feedback'} ${icon('arrow')}</button></div>
   </div><div class="copyright">© ${new Date().getFullYear()} Pahadi Mushrooms. All rights reserved.<button data-action="information">Delivery &amp; privacy</button></div></div>`
 }
 function photo(p,cls=''){
@@ -98,13 +103,13 @@ function home(){
     <h1>Little fungi.<br><em>Big flavour.<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 18Q112 -8 288 8Q307 12 291 12Q148 4 6 21Z"/></svg></em></h1>
     <p>Fresh mushrooms and small-batch treats, grown and crafted with care by farmers in the hills of Himachal.</p>
     <div class="hero-links"><a class="button" href="#shop">Shop Now ${icon('arrow')}</a><a href="#about" class="link">Our Story</a></div>
-    </div><img src="/seal.svg" class="seal" alt="Farm fresh, hand picked">
+    </div><img src="${assets}seal.svg" class="seal" alt="Farm fresh, hand picked">
   </div></section>
   <section class="wrap favourites"><div class="section-head"><h2>Farm Favourites ${sprig}</h2>
   <div><a href="#shop" class="link">View all products</a>${btn('prev','Previous favourites',icon('back'),'ibtn round')}${btn('next','Next favourites',icon('arrow'),'ibtn round')}</div></div>
   <div class="rail">${(selection.length?selection:products).map(card).join('')}</div></section>
   ${byId(9)?`<section class="spot wrap" data-id="9">${photo(byId(9))}<div><div class="eyebrow">The house special</div><h2>${esc(byId(9).name)}</h2><p>${esc(byId(9).description)}</p>${btn('detail','Explore the house special','Explore product '+icon('arrow'),'button')}</div></section>`:''}
-  <section class="story wrap"><div><div class="eyebrow">${mountain} Our roots</div><h2>At home in the hills</h2><p>In Himachal Pradesh, pine forests give way to terraced fields and little hillside farms. This is where our growers tend eight kinds of mushrooms, from the first pinhead to the final pick.</p><a href="#about" class="link">Meet our farmers ${icon('arrow')}</a></div><img loading="lazy" src="/images/Team8.jpg" alt="Rumi Devi with her shiitake harvest"><img loading="lazy" src="/images/Team4.jpg" alt="Ram Swaroop with enoki"></section>`
+  <section class="story wrap"><div><div class="eyebrow">${mountain} Our roots</div><h2>At home in the hills</h2><p>In Himachal Pradesh, pine forests give way to terraced fields and little hillside farms. This is where our growers tend eight kinds of mushrooms, from the first pinhead to the final pick.</p><a href="#about" class="link">Meet our farmers ${icon('arrow')}</a></div><img loading="lazy" src="${assets}images/Team8.jpg" alt="Rumi Devi with her shiitake harvest"><img loading="lazy" src="${assets}images/Team4.jpg" alt="Ram Swaroop with enoki"></section>`
 }
 function about(){
   const profiles=team.filter(member=>member.visible)
@@ -112,7 +117,7 @@ function about(){
   return `<div class="wrap block"><section class="story intro"><div><div class="eyebrow">${mountain} About us</div><h1>Rooted in <em>Himachal.</em></h1>
   <p>Our mornings start in the growing sheds above Solan. Before the hills warm up, we check the moisture, let in fresh air and pick the clusters that opened overnight.</p>
   <p>We started Pahadi Mushrooms to give hill farmers a steady market and bring more of each harvest to the table. The caps that are too small for a perfect punnet still make a wonderful pickle. Others dry slowly for powders and our signature seasoning.</p></div>
-  <img src="/images/Team7.jpg" alt="Shreya and Seema baking mushroom cookies"><img src="/images/Team5.jpg" alt="The pickle kitchen"></section>
+  <img src="${assets}images/Team7.jpg" alt="Shreya and Seema baking mushroom cookies"><img src="${assets}images/Team5.jpg" alt="The pickle kitchen"></section>
   ${profiles.length||manage?`<div class="section-head team-head"><h2>Meet our team ${sprig}</h2>${manage}</div>
   <div class="team">${profiles.map(member=>`<article>${photo(member)}<h3>${esc(member.name)}</h3><p>${esc(member.role)}</p></article>`).join('')}</div>`:''}</div>`
 }
@@ -162,6 +167,10 @@ function auth(mode='login'){
     <button class="link" data-action="${admin?'login':'admin'}">${admin?'Customer':'Admin'} login</button></div>`)
 }
 function account(){
+  if(preview)return modal('Explore the demo',`<p>Try both roles without signing in. Changes stay in this tab until you refresh.</p><div class="stack">
+    <a class="button" href="#orders">My orders</a><a class="button outline" href="#admin">Admin demo</a>
+    ${btn('saved','Saved items',icon('heart')+' Saved items','button outline')}
+    ${btn('reload','Reset demo','Reset demo','link')}</div>`)
   if(!user) return auth()
   modal(user.name,`<p>${esc(user.email)}</p><div class="stack">
     <a class="button" href="#${user.role==='admin'?'admin':'orders'}">${user.role==='admin'?'Admin dashboard':'My orders'} ${icon('arrow')}</a>
@@ -169,6 +178,10 @@ function account(){
     ${btn('logout','Log out','Log out','link')}</div>`)
 }
 function feedback(){
+  if(preview)return modal('Sample feedback',`<form data-form="feedback">
+    <p>Choose a sample message to see how it appears in the admin dashboard. Nothing is sent.</p>
+    <label>Message<select name="message">${options(['The oyster mushrooms were delicious!','Could you add a larger seasoning pack?','I would love to see recipes.'])}</select></label>
+    ${errorBox}<button class="button">Add sample feedback</button></form>`)
   modal('Send feedback',`<form data-form="feedback">${input('name','Name','text','required maxlength="100"',user?.name)}
   ${emailInput()}<label>Message<textarea name="message" required minlength="3" maxlength="1500" rows="5"></textarea></label>${errorBox}<button class="button">Send to the farm ${icon('arrow')}</button></form>`)
 }
@@ -199,7 +212,7 @@ function openCart(){
   <a class="link continue" href="#shop">Continue shopping</a>`:`<div class="empty">${icon('bag')}<h3>Your cart is empty</h3><a class="button" href="#shop">Shop Now ${icon('arrow')}</a></div>`,'drawer')
 }
 function beginOrder(line){
-  if(user?.role==='admin') return modal('Customer account required','<p>Log out of the farm dashboard to shop with a customer account.</p><button class="button" data-action="logout">Log out</button>')
+  if(!preview&&user?.role==='admin') return modal('Customer account required','<p>Log out of the farm dashboard to shop with a customer account.</p><button class="button" data-action="logout">Log out</button>')
   checkout={request:crypto.randomUUID(),items:line?[line]:cart.map(x=>({...x})),fromCart:!line}
   if(!user) return auth()
   if(page==='billing'){
@@ -212,6 +225,9 @@ function billing(){
   if(!checkout || !user) return empty('Start with a product','Select a pack from the shop to begin billing.')
   return `<section class="wrap block"><div class="eyebrow">Your order · Billing</div><h1>Billing &amp; delivery</h1>
    <div class="billing"><form data-form="billing">
+   ${preview?`<h3>Sample delivery details</h3><p>Demo shopper<br>Sample House, Orchard Road<br>Solan, Himachal Pradesh 173212</p>
+   <p>This simulation uses a fictional address. Nothing will be sent, charged or delivered.</p>
+   ${errorBox}<button class="button">Simulate order ${icon('arrow')}</button>`:`
    ${input('name','Full name','text','required minlength="2" maxlength="100" autocomplete="name"',user.name)}
    ${input('phone','Mobile number','tel','autocomplete="tel-national" inputmode="numeric" required maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a 10-digit Indian mobile number"')}
    ${input('address','House number, street and locality','text','autocomplete="street-address" required minlength="5" maxlength="250"')}
@@ -219,7 +235,7 @@ function billing(){
    ${input('state','State','text','required minlength="2" maxlength="80" autocomplete="address-level1"')}</div>
    ${input('pin','PIN code','text','autocomplete="postal-code" required inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" title="Enter a 6-digit PIN code"')}
    ${errorBox}<p>Placing this order sends an unpaid request to the farm. No payment will be taken.</p>
-   <button class="button">Place order ${icon('arrow')}</button></form>
+   <button class="button">Place order ${icon('arrow')}</button>`}</form>
    <aside class="panel"><h3>Order summary</h3>${checkout.items.map(x=>`<div class="mini">${photo(byId(x.id))}<span>${esc(byId(x.id)?.name)}<small>${esc(x.size)} × ${x.qty}</small></span><b>${money(x.price*x.qty)}</b></div>`).join('')}
    <div class="total">Delivery <b>Free</b></div><div class="total">Total <b>${money(itemTotal(checkout.items))}</b></div><p>${esc(user.email)}</p></aside></div></section>`
 }
@@ -291,7 +307,8 @@ function dashboard(){
   <div class="panel"><h3>Restock list</h3>${out.map(productRow).join('')||'<p>All products are available.</p>'}</div></div>`
   return `<section class="wrap block"><div class="eyebrow">Admin</div><h1>Farm dashboard</h1><div class="filters">
     <div class="tabs">${['Overview','Products','Team','Order plans','Feedback'].map(t=>btn('tab',t,t,'pill'+(adminTab===t?' active':''))).join('')}</div>
-    <button class="link" data-action="password">Change password</button><button class="link" data-action="logout">Log out</button></div>
+    ${preview?'<a class="link" href="#orders">Customer orders</a><button class="link" data-action="reload">Reset demo</button>':'<button class="link" data-action="password">Change password</button><button class="link" data-action="logout">Log out</button>'}</div>
+    ${preview?'<p class="demo-note">Use sample data only. Changes stay in this tab and reset when you refresh.</p>':''}
     ${adminTab==='Team'?teamManager():adminTab==='Overview'?summary:adminTab==='Products'?`<button class="button" data-action="new">${icon('plus')}Add product</button><div class="grid adminlist">${products.map(productRow).join('')}</div>`:adminTab==='Order plans'?ordersView(adminOrders,true):messages.map(m=>`<article class="panel order"><h3>${esc(m.name)}</h3><p>${esc(m.email)} · ${dateText(m.created)}</p>${esc(m.message)}</article>`).join('')||'<p>No feedback yet.</p>'}
   </section>`
 }
@@ -330,6 +347,7 @@ async function render(keep=false){
   const version=++renderId
   const [route,id]=location.hash.slice(1).split('/')
   page=route||'home'
+  if(preview)user=page==='admin'?previewShop.admin:previewShop.customer
   if(page!=='billing') checkout=null
   dialog.close()
   shell()
@@ -357,7 +375,7 @@ async function render(keep=false){
       }else if(page==='orders') html=`<section class="wrap block"><h1>My orders</h1>${ordersView(orders)}<a href="#shop" class="link">Continue shopping</a></section>`
       else{
         const order=orders.find(o=>o.id===Number(id))
-        html=order?empty('Payment is a work in progress',`Order #PM${order.id} · ${money(order.total)}<br>Your order request has been saved. No payment was taken.`,'#orders','View my orders'):empty('Order not found','Check your order history.','#orders','My orders')
+        html=order?empty('Payment is a work in progress',`Order #PM${order.id} · ${money(order.total)}<br>${preview?'Simulation complete. No order was sent or payment taken.':'Your order request has been saved. No payment was taken.'}`,'#orders','View my orders'):empty('Order not found','Check your order history.','#orders','My orders')
       }
     }else html=empty('Page not found','Let’s get back to the farm.','#home','Home')
     if(version===renderId) main.innerHTML=html
@@ -414,13 +432,13 @@ document.addEventListener('click',async e=>{
       case 'menu':modal('Menu','<div class="stack"><a href="#home">Home</a><a href="#shop">Shop Now</a><a href="#about">About Us</a><button data-action="account">My account</button><button data-action="saved">Saved items</button></div>');break
       case 'search':modal('Search the shop','<input type="search" id="search" placeholder="Search mushrooms, chips, powders…" aria-label="Search products" autofocus><div id="matches"></div>');search();break
       case 'account':account();break
-      case 'orders':go(user?.role==='admin'?'admin':'orders');break
-      case 'admin':if(user?.role==='admin')go('admin');else {checkout=null;auth('admin-login')}break
+      case 'orders':go(!preview&&user?.role==='admin'?'admin':'orders');break
+      case 'admin':if(preview||user?.role==='admin')go('admin');else {checkout=null;auth('admin-login')}break
       case 'login':case 'register':auth(action);break
       case 'logout':await api('logout',{});await loadShop();adminOrders=[];messages=[];go('home');toast('Signed out');break
       case 'saved':modal('Saved items',likes.map(byId).filter(Boolean).map(mini).join('')||'<p>Tap a heart on a product to save it here.</p>');break
       case 'feedback':feedback();break
-      case 'information':modal('Delivery & privacy','<p>This local preview records unpaid orders for planning. No payment or delivery is arranged automatically.</p><p>Account details, order addresses and feedback stay in the shop database. The farm admin can view orders and messages. This browser stores cart and saved items.</p>');break
+      case 'information':modal('Delivery & privacy',preview?'<p>This portfolio demo uses sample orders. It does not send form data, place orders, arrange delivery or accept payments. Refresh to clear your changes.</p>':'<p>This local preview records unpaid orders for planning. No payment or delivery is arranged automatically.</p><p>Account details, order addresses and feedback stay in the shop database. The farm admin can view orders and messages. This browser stores cart and saved items.</p>');break
       case 'prev':case 'next':{
         const rail=$('.rail'), next=action==='next'
         const edge=next?rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2:rail.scrollLeft<=1
@@ -490,7 +508,7 @@ document.addEventListener('submit',async e=>{
       checkout=null
       go('payment/'+result.id)
     }else if(mode==='feedback'){
-      await api('feedback',d);dialog.close();toast('Thank you. The farm received your feedback.')
+      await api('feedback',preview?{...d,name:user.name,email:user.email}:d);dialog.close();toast(preview?'Sample added to the admin demo.':'Thank you. The farm received your feedback.')
     }else if(mode==='member'){
       const profile={name:d.name,role:d.role,section:d.section,visible:!!d.visible}
       if(form.dataset.id)profile.id=Number(form.dataset.id)
