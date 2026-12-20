@@ -49,7 +49,11 @@ class ShopTest(unittest.TestCase):
         products = self.call('shop')['products']
         self.assertEqual(len(products),23)
         self.assertEqual([len(p['packs']) for p in products[:8]], [3]*8)
-        self.assertEqual(sum(not p['image'] for p in products),8)
+        self.assertTrue(all(p['image'] for p in products))
+        powders = {p['name']:p['image'] for p in products if p['category']=='Powders'}
+        varieties = ('Oyster','White Button','Shiitake','Milky','King Oyster','Wood Ear','Lion’s Mane','Enoki')
+        self.assertEqual(powders, {name+' Mushroom Powder':f'/images/Powder{i}.jpg'
+                                   for i,name in enumerate(varieties,1)})
         for p in products:
             if p['image']:
                 self.assertTrue((server.WEB/p['image'][1:]).is_file())

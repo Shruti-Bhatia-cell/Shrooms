@@ -29,10 +29,10 @@ def initial_products():
                       zip(['250 g', '500 g', '1 kg'], prices), True)
     for i, name, category, pack, price, desc in PANTRY:
         yield product(name, category, desc, f'/images/Products{i}.jpg', [(pack, price)], True)
-    for (name, _, _, price), pairing in zip(FRESH, [
+    for i, ((name, _, _, price), pairing) in enumerate(zip(FRESH, [
         'creamy pasta sauces', 'soups and gravies', 'ramen broth', 'a masala dosa filling',
         'barbecue rubs', 'stir-fry sauces', 'a savoury porridge', 'noodle soups'
-    ]):
+    ]), 1):
         yield product(name + ' Mushroom Powder', 'Powders',
                       f'Dried {name.lower()} mushrooms milled into a fine powder. Stir a spoonful into {pairing} as they cook.',
-                      '', [('50 g', price)])
+                      f'/images/Powder{i}.jpg', [('50 g', price)])

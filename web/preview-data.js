@@ -21,7 +21,7 @@ const previewData = {
       "name": "Oyster Mushrooms",
       "category": "Fresh mushrooms",
       "description": "Tender fans with a delicate savoury bite. Tear into strips and sear until the edges curl and crisp.",
-      "image": "web/images/Raw1.jpg",
+      "image": "web/images/Raw1.jpg?v=b43b45d3ff",
       "packs": {
         "250 g": 125,
         "500 g": 235,
@@ -36,7 +36,7 @@ const previewData = {
       "name": "White Button Mushrooms",
       "category": "Fresh mushrooms",
       "description": "Mild, plump and wonderfully versatile. Slice into a morning omelette or simmer in a rich matar mushroom.",
-      "image": "web/images/Raw2.jpg",
+      "image": "web/images/Raw2.jpg?v=98593a22fa",
       "packs": {
         "250 g": 75,
         "500 g": 140,
@@ -51,7 +51,7 @@ const previewData = {
       "name": "Shiitake Mushrooms",
       "category": "Fresh mushrooms",
       "description": "Velvety brown caps with deep, earthy flavour. A favourite for noodle bowls and slow-simmered broths.",
-      "image": "web/images/Raw3.jpg",
+      "image": "web/images/Raw3.jpg?v=3d183479f0",
       "packs": {
         "250 g": 295,
         "500 g": 565,
@@ -66,7 +66,7 @@ const previewData = {
       "name": "Milky Mushrooms",
       "category": "Fresh mushrooms",
       "description": "A firm, ivory mushroom that keeps its bite in a saucy curry or a peppery stir-fry.",
-      "image": "web/images/Raw4.jpg",
+      "image": "web/images/Raw4.jpg?v=3aefbf00a6",
       "packs": {
         "250 g": 135,
         "500 g": 255,
@@ -81,7 +81,7 @@ const previewData = {
       "name": "King Oyster Mushrooms",
       "category": "Fresh mushrooms",
       "description": "Thick stems that turn golden in the pan. Score, brush with garlic butter and grill.",
-      "image": "web/images/Raw5.jpg",
+      "image": "web/images/Raw5.jpg?v=37f7436d6c",
       "packs": {
         "250 g": 249,
         "500 g": 475,
@@ -96,7 +96,7 @@ const previewData = {
       "name": "Wood Ear Mushrooms",
       "category": "Fresh mushrooms",
       "description": "Ruffled folds and a springy crunch. Cook and toss with sesame, chilli and a splash of vinegar.",
-      "image": "web/images/Raw6.jpg",
+      "image": "web/images/Raw6.jpg?v=cf8d045c2f",
       "packs": {
         "250 g": 220,
         "500 g": 425,
@@ -111,7 +111,7 @@ const previewData = {
       "name": "Lion’s Mane Mushrooms",
       "category": "Fresh mushrooms",
       "description": "Shaggy clusters that pull apart into tender strands. Pan-fry with lemon and herbs for a special supper.",
-      "image": "web/images/Raw7.jpg",
+      "image": "web/images/Raw7.jpg?v=13e318e1d2",
       "packs": {
         "250 g": 375,
         "500 g": 720,
@@ -126,7 +126,7 @@ const previewData = {
       "name": "Enoki Mushrooms",
       "category": "Fresh mushrooms",
       "description": "Slender bundles with a gentle bite. Cook through in a bubbling hot pot or a ginger broth.",
-      "image": "web/images/Raw8.jpg",
+      "image": "web/images/Raw8.jpg?v=88cc5612bd",
       "packs": {
         "250 g": 190,
         "500 g": 365,
@@ -141,7 +141,7 @@ const previewData = {
       "name": "Umami Seasoning",
       "category": "Seasoning",
       "description": "Our signature cream & onion blend. A savoury hit of mushroom for hot popcorn, roasted makhana or chips. One shake is rarely enough.",
-      "image": "web/images/Products7.jpg",
+      "image": "web/images/Products7.jpg?v=f0bd10da57",
       "packs": {
         "60 g": 249
       },
@@ -154,7 +154,7 @@ const previewData = {
       "name": "Chilli Garlic Chips",
       "category": "Chips",
       "description": "A mix of mushroom slivers with fiery chilli and toasted garlic. Made for passing around the table.",
-      "image": "web/images/Products1.jpg",
+      "image": "web/images/Products1.jpg?v=7da23185d7",
       "packs": {
         "60 g": 149
       },
@@ -167,7 +167,7 @@ const previewData = {
       "name": "Cream & Onion Chips",
       "category": "Chips",
       "description": "Crisp mixed mushrooms dusted with mellow onion and a creamy tang. A little hill-station crunch.",
-      "image": "web/images/Products6.jpg",
+      "image": "web/images/Products6.jpg?v=ca9b1e62ac",
       "packs": {
         "60 g": 149
       },
@@ -180,7 +180,7 @@ const previewData = {
       "name": "Mushroom Millet Cookies",
       "category": "Cookies",
       "description": "A crumbly, nutty millet biscuit with a hint of earthy mushroom. Dunk one in hot chai.",
-      "image": "web/images/Products4.jpg",
+      "image": "web/images/Products4.jpg?v=da12c47da9",
       "packs": {
         "150 g": 195
       },
@@ -193,7 +193,7 @@ const previewData = {
       "name": "Mushroom Oat Cookies",
       "category": "Cookies",
       "description": "Toasty oats and finely milled mushroom in a golden cookie with a soft centre.",
-      "image": "web/images/Products5.jpg",
+      "image": "web/images/Products5.jpg?v=6e4a5395cb",
       "packs": {
         "150 g": 185
       },
@@ -206,7 +206,7 @@ const previewData = {
       "name": "Garlic Mushroom Pickle",
       "category": "Pickles",
       "description": "A punchy achar of mushrooms and garlic in spiced oil. Spoon onto a warm paratha.",
-      "image": "web/images/Products2.jpg",
+      "image": "web/images/Products2.jpg?v=81e07a34e1",
       "packs": {
         "200 g": 225
       },
@@ -219,7 +219,7 @@ const previewData = {
       "name": "Mixed Mushroom Pickle",
       "category": "Pickles",
       "description": "A medley of mountain mushrooms steeped in a tangy spice blend. A lively partner to dal and rice.",
-      "image": "web/images/Products3.jpg",
+      "image": "web/images/Products3.jpg?v=2dd0752f81",
       "packs": {
         "200 g": 245
       },
@@ -232,7 +232,7 @@ const previewData = {
       "name": "Oyster Mushroom Powder",
       "category": "Powders",
       "description": "Dried oyster mushrooms milled into a fine powder. Stir a spoonful into creamy pasta sauces as they cook.",
-      "image": "",
+      "image": "web/images/Powder1.jpg?v=15ae8fc285",
       "packs": {
         "50 g": 210
       },
@@ -245,7 +245,7 @@ const previewData = {
       "name": "White Button Mushroom Powder",
       "category": "Powders",
       "description": "Dried white button mushrooms milled into a fine powder. Stir a spoonful into soups and gravies as they cook.",
-      "image": "",
+      "image": "web/images/Powder2.jpg?v=da230f4b79",
       "packs": {
         "50 g": 155
       },
@@ -258,7 +258,7 @@ const previewData = {
       "name": "Shiitake Mushroom Powder",
       "category": "Powders",
       "description": "Dried shiitake mushrooms milled into a fine powder. Stir a spoonful into ramen broth as they cook.",
-      "image": "",
+      "image": "web/images/Powder3.jpg?v=9e20450a42",
       "packs": {
         "50 g": 325
       },
@@ -271,7 +271,7 @@ const previewData = {
       "name": "Milky Mushroom Powder",
       "category": "Powders",
       "description": "Dried milky mushrooms milled into a fine powder. Stir a spoonful into a masala dosa filling as they cook.",
-      "image": "",
+      "image": "web/images/Powder4.jpg?v=169e3dad41",
       "packs": {
         "50 g": 195
       },
@@ -284,7 +284,7 @@ const previewData = {
       "name": "King Oyster Mushroom Powder",
       "category": "Powders",
       "description": "Dried king oyster mushrooms milled into a fine powder. Stir a spoonful into barbecue rubs as they cook.",
-      "image": "",
+      "image": "web/images/Powder5.jpg?v=fe7277da30",
       "packs": {
         "50 g": 285
       },
@@ -297,7 +297,7 @@ const previewData = {
       "name": "Wood Ear Mushroom Powder",
       "category": "Powders",
       "description": "Dried wood ear mushrooms milled into a fine powder. Stir a spoonful into stir-fry sauces as they cook.",
-      "image": "",
+      "image": "web/images/Powder6.jpg?v=166827abf4",
       "packs": {
         "50 g": 235
       },
@@ -310,7 +310,7 @@ const previewData = {
       "name": "Lion’s Mane Mushroom Powder",
       "category": "Powders",
       "description": "Dried lion’s mane mushrooms milled into a fine powder. Stir a spoonful into a savoury porridge as they cook.",
-      "image": "",
+      "image": "web/images/Powder7.jpg?v=9661d0fb01",
       "packs": {
         "50 g": 395
       },
@@ -323,7 +323,7 @@ const previewData = {
       "name": "Enoki Mushroom Powder",
       "category": "Powders",
       "description": "Dried enoki mushrooms milled into a fine powder. Stir a spoonful into noodle soups as they cook.",
-      "image": "",
+      "image": "web/images/Powder8.jpg?v=240b3ab959",
       "packs": {
         "50 g": 250
       },
@@ -340,7 +340,7 @@ const previewData = {
       "role": "Oyster grower",
       "section": "Growers",
       "visible": true,
-      "image": "web/images/Team1.jpg"
+      "image": "web/images/Team1.jpg?v=99e5445fe6"
     },
     {
       "id": 2,
@@ -348,7 +348,7 @@ const previewData = {
       "role": "Button mushroom grower",
       "section": "Growers",
       "visible": true,
-      "image": "web/images/Team2.jpg"
+      "image": "web/images/Team2.jpg?v=0a0478c21a"
     },
     {
       "id": 3,
@@ -356,7 +356,7 @@ const previewData = {
       "role": "Enoki grower",
       "section": "Growers",
       "visible": true,
-      "image": "web/images/Team4.jpg"
+      "image": "web/images/Team4.jpg?v=df5507a3e0"
     },
     {
       "id": 4,
@@ -364,7 +364,7 @@ const previewData = {
       "role": "Wood ear grower",
       "section": "Growers",
       "visible": true,
-      "image": "web/images/Team6.jpg"
+      "image": "web/images/Team6.jpg?v=b58f086b9f"
     },
     {
       "id": 5,
@@ -372,7 +372,7 @@ const previewData = {
       "role": "Shiitake grower",
       "section": "Growers",
       "visible": true,
-      "image": "web/images/Team8.jpg"
+      "image": "web/images/Team8.jpg?v=b41e032d3c"
     },
     {
       "id": 6,
@@ -380,7 +380,7 @@ const previewData = {
       "role": "Mushroom chips",
       "section": "Product teams",
       "visible": true,
-      "image": "web/images/Team3.jpg"
+      "image": "web/images/Team3.jpg?v=baf5858475"
     },
     {
       "id": 7,
@@ -388,7 +388,7 @@ const previewData = {
       "role": "Pickle kitchen",
       "section": "Product teams",
       "visible": true,
-      "image": "web/images/Team5.jpg"
+      "image": "web/images/Team5.jpg?v=8be1473e9f"
     },
     {
       "id": 8,
@@ -396,7 +396,7 @@ const previewData = {
       "role": "Cookie bakers",
       "section": "Product teams",
       "visible": true,
-      "image": "web/images/Team7.jpg"
+      "image": "web/images/Team7.jpg?v=b61af72ce2"
     },
     {
       "id": 9,
@@ -404,7 +404,7 @@ const previewData = {
       "role": "Drying & milling",
       "section": "Product teams",
       "visible": true,
-      "image": "web/images/Team9.jpg"
+      "image": "web/images/Team9.jpg?v=410892f78d"
     }
   ]
 };
