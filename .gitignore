@@ -1,0 +1,15 @@
+private/
+__pycache__/
+*.pyc
+*.sqlite3*
+*.db
+*.zip
+.env
+.env.*
+.venv/
+admin-login.txt
+/Products/
+/Team/
+/Raw/
+/Mushroom powders/
+/*.png
